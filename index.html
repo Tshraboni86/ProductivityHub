@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProductivityHub - Your Personal Productivity Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/landing.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>ProductivityHub</h2>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="showLogin()">Log In</button>
+                <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Take Control of Your Productivity</h1>
+                    <p class="hero-subtitle">
+                        Organize tasks, track goals, and boost your productivity with our comprehensive personal management platform.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="goToDashboard()">Get Started Free</button>
+                        <button class="btn btn-outline btn-large">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-card">
+                        <div class="card-header">
+                            <h3>Today's Overview</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="stat">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Tasks Completed</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">85%</span>
+                                <span class="stat-label">Goal Progress</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="features-container">
+                <h2 class="section-title">Everything You Need to Stay Productive</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Task Management</h3>
+                        <p>Organize your tasks with categories, priorities, and due dates. Never miss an important deadline again.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Smart Calendar</h3>
+                        <p>Visual calendar with task integration. See your schedule at a glance and plan your days effectively.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Goal Tracking</h3>
+                        <p>Set and track your long-term goals with visual progress indicators and milestone celebrations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Progress Analytics</h3>
+                        <p>Detailed insights into your productivity patterns with charts and performance metrics.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Notes & Journal</h3>
+                        <p>Capture ideas, reflections, and important information in your personal digital journal.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Premium Features</h3>
+                        <p>Unlock advanced features like custom themes, unlimited storage, and priority support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="cta-container">
+                <h2>Ready to Transform Your Productivity?</h2>
+                <p>Join thousands of users who have already improved their daily workflow.</p>
+                <button class="btn btn-primary btn-large" onclick="goToDashboard()">Start Your Journey</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 ProductivityHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Login/Signup (Mock) -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="authContent">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+</html>

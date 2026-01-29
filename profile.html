@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - ProductivityHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/profile.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ProductivityHub</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <span class="nav-icon">✅</span>
+                    Tasks
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="notes.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    Notes
+                </a>
+                <a href="subscription.html" class="nav-item">
+                    <span class="nav-icon">⭐</span>
+                    Subscription
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <span class="nav-icon">👤</span>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                                <button class="btn btn-outline btn-small" onclick="goToDashboard()">← Dashboard</button>
+                <button class="btn btn-danger btn-small" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Profile Settings</h1>
+                <p>Manage your account and preferences</p>
+            </header>
+
+            <div class="profile-container">
+                <!-- Profile Info -->
+                <div class="profile-section">
+                    <h3>Personal Information</h3>
+                    <form class="profile-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" value="" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" value="" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Timezone</label>
+                            <select id="timezone" class="form-select">
+                                <option value="utc">UTC</option>
+                                <option value="est">Eastern Time</option>
+                                <option value="pst">Pacific Time</option>
+                                <option value="cst">Central Time</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Preferences -->
+                <div class="profile-section">
+                    <h3>Preferences</h3>
+                    <div class="preferences-form">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="checkmark"></span>
+                                Email notifications
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="darkMode">
+                                <span class="checkmark"></span>
+                                Dark mode
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="weeklyReports" checked>
+                                <span class="checkmark"></span>
+                                Weekly progress reports
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" onclick="savePreferences()">Save Preferences</button>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="profile-section">
+                    <h3>Your Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h4>Total Tasks Completed</h4>
+                            <span class="stat-value" data-stat="tasks-completed">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>Days Active</h4>
+                            <span class="stat-value" data-stat="days-active">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>Notes Created</h4>
+                            <span class="stat-value" data-stat="notes-created">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>Current Streak</h4>
+                            <span class="stat-value" data-stat="current-streak">0 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Actions -->
+                <div class="profile-section">
+                    <h3>Account Management</h3>
+                    <div class="account-actions">
+                        <button class="btn btn-outline">Export Data</button>
+                        <button class="btn btn-outline">Reset Password</button>
+                        <button class="btn btn-danger">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

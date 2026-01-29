@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - ProductivityHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/calendar.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ProductivityHub</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <span class="nav-icon">✅</span>
+                    Tasks
+                </a>
+                <a href="calendar.html" class="nav-item active">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="notes.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    Notes
+                </a>
+                <a href="subscription.html" class="nav-item">
+                    <span class="nav-icon">⭐</span>
+                    Subscription
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                                <button class="btn btn-outline btn-small" onclick="goToDashboard()">← Dashboard</button>
+                <button class="btn btn-danger btn-small" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Calendar View</h1>
+                <p>Visualize your tasks and schedule</p>
+            </header>
+
+            <div class="calendar-container">
+                <!-- Calendar Navigation -->
+                <div class="calendar-nav">
+                    <button class="nav-btn" onclick="previousMonth()">‹</button>
+                    <h2 id="currentMonth">January 2025</h2>
+                    <button class="nav-btn" onclick="nextMonth()">›</button>
+                    <button class="btn btn-outline btn-small" onclick="goToToday()">Today</button>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="calendar-grid">
+                    <div class="calendar-header">
+                        <div class="day-header">Sun</div>
+                        <div class="day-header">Mon</div>
+                        <div class="day-header">Tue</div>
+                        <div class="day-header">Wed</div>
+                        <div class="day-header">Thu</div>
+                        <div class="day-header">Fri</div>
+                        <div class="day-header">Sat</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays">
+                        <!-- Calendar days will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Selected Day Info -->
+                <div class="day-info">
+                    <h3 id="selectedDate">Select a date</h3>
+                    <div class="day-tasks" id="dayTasks">
+                        <p>Click on a date to view tasks</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+</html>

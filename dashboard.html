@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ProductivityHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ProductivityHub</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <span class="nav-icon">✅</span>
+                    Tasks
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="notes.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    Notes
+                </a>
+                <a href="subscription.html" class="nav-item">
+                    <span class="nav-icon">⭐</span>
+                    Subscription
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                                <button class="btn btn-outline btn-small" onclick="goToDashboard()">← Dashboard</button>
+                <button class="btn btn-danger btn-small" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Welcome back, User!</h1>
+                <p>Here's your productivity overview for today</p>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Tasks Completed Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-content">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <h3 id="goalProgress">0%</h3>
+                            <p>Goal Progress</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-content">
+                            <h3 id="streak">0</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="chart-card">
+                    <h3>Weekly Progress</h3>
+                    <div class="progress-chart">
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 60%;" data-day="Mon"></div>
+                            <div class="bar" style="height: 80%;" data-day="Tue"></div>
+                            <div class="bar" style="height: 45%;" data-day="Wed"></div>
+                            <div class="bar" style="height: 90%;" data-day="Thu"></div>
+                            <div class="bar" style="height: 70%;" data-day="Fri"></div>
+                            <div class="bar" style="height: 55%;" data-day="Sat"></div>
+                            <div class="bar" style="height: 85%;" data-day="Sun"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                            <span>Sun</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="tasks-preview">
+                    <div class="card-header">
+                        <h3>Today's Tasks</h3>
+                        <button class="btn btn-primary btn-small" onclick="location.href='tasks.html'">View All</button>
+                    </div>
+                    <div class="task-list" id="todaysTasks">
+                        <!-- Tasks will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Quick Notes -->
+                <div class="notes-preview">
+                    <div class="card-header">
+                        <h3>Quick Notes</h3>
+                        <button class="btn btn-outline btn-small" onclick="location.href='notes.html'">View All</button>
+                    </div>
+                    <div class="quick-note">
+                        <textarea placeholder="Jot down a quick thought..." id="quickNote"></textarea>
+                        <button class="btn btn-primary btn-small" onclick="saveQuickNote()">Save</button>
+                    </div>
+                    <div class="recent-notes" id="recentNotes">
+                        <!-- Recent notes will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

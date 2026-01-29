@@ -1,0 +1,339 @@
+/* Subscription Page Styles */
+
+.subscription-container {
+    max-width: 1200px;
+}
+
+/* Current Plan Status */
+.current-plan {
+    background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #bfdbfe;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.current-plan h3 {
+    margin-bottom: 0.75rem;
+    color: #111827;
+}
+
+.current-plan span {
+    color: #2563eb;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.current-plan p {
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Pricing Grid */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+/* Pricing Cards */
+.pricing-card {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 2rem;
+    position: relative;
+    transition: all 0.2s ease-in-out;
+    overflow: hidden;
+}
+
+.pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #22c55e);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: #93c5fd;
+}
+
+.pricing-card:hover::before {
+    transform: scaleX(1);
+}
+
+.pricing-card.popular {
+    border-color: #3b82f6;
+    transform: scale(1.05);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.pricing-card.popular::before {
+    transform: scaleX(1);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #3b82f6;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Plan Header */
+.plan-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.plan-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1rem;
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.amount {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #2563eb;
+    line-height: 1;
+}
+
+.period {
+    font-size: 1.125rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* Plan Features */
+.plan-features {
+    margin-bottom: 2rem;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    font-size: 0.875rem;
+    color: #111827;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.feature:last-child {
+    border-bottom: none;
+}
+
+.feature-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+/* Plan Button */
+.plan-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s;
+}
+
+.plan-btn:hover::before {
+    left: 100%;
+}
+
+.plan-btn.current {
+    background: #f3f4f6;
+    color: #9ca3af;
+    cursor: default;
+}
+
+.plan-btn.current:hover {
+    transform: none;
+}
+
+/* FAQ Section */
+.faq-section {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.faq-section h3 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #111827;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    transition: all 0.2s ease-in-out;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-item:hover {
+    background: #f9fafb;
+}
+
+.faq-item h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.75rem;
+}
+
+.faq-item p {
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Modal Styles */
+.modal-body {
+    padding: 1rem 0;
+}
+
+.mock-payment {
+    margin: 1.5rem 0;
+}
+
+.mock-payment h4 {
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.mock-payment .form-input {
+    margin-bottom: 0.75rem;
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .pricing-card {
+        padding: 1.5rem;
+    }
+    
+    .pricing-card.popular {
+        transform: none;
+        order: -1;
+    }
+    
+    .amount {
+        font-size: 2.5rem;
+    }
+    
+    .current-plan,
+    .faq-section {
+        padding: 1rem;
+    }
+    
+    .faq-item {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .subscription-container {
+        padding: 0;
+    }
+    
+    .current-plan {
+        margin-bottom: 1.5rem;
+    }
+    
+    .pricing-card {
+        padding: 1rem;
+    }
+    
+    .plan-header {
+        margin-bottom: 1.5rem;
+    }
+    
+    .amount {
+        font-size: 2rem;
+    }
+    
+    .period {
+        font-size: 1rem;
+    }
+    
+    .plan-features {
+        margin-bottom: 1.5rem;
+    }
+    
+    .feature {
+        padding: 0.5rem 0;
+        font-size: 0.8rem;
+    }
+    
+    .popular-badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 1rem;
+    }
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription - ProductivityHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/subscription.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ProductivityHub</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <span class="nav-icon">✅</span>
+                    Tasks
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="notes.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    Notes
+                </a>
+                <a href="subscription.html" class="nav-item active">
+                    <span class="nav-icon">⭐</span>
+                    Subscription
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                                <button class="btn btn-outline btn-small" onclick="goToDashboard()">← Dashboard</button>
+                <button class="btn btn-danger btn-small" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Choose Your Plan</h1>
+                <p>Unlock advanced features to supercharge your productivity</p>
+            </header>
+
+            <div class="subscription-container">
+                <!-- Current Plan Status -->
+                <div class="current-plan">
+                    <h3>Current Plan: <span id="currentPlan">Free</span></h3>
+                    <p>You're currently using the free plan. Upgrade to unlock more features!</p>
+                </div>
+
+                <!-- Pricing Cards -->
+                <div class="pricing-grid">
+                    <!-- Free Plan -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3>Free</h3>
+                            <div class="price">
+                                <span class="amount">$0</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Up to 10 tasks
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Basic calendar
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                3 notes limit
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">❌</span>
+                                Priority support
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">❌</span>
+                                Advanced analytics
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">❌</span>
+                                Custom themes
+                            </div>
+                        </div>
+                        <button class="btn btn-outline plan-btn current" disabled>Current Plan</button>
+                    </div>
+
+                    <!-- Pro Plan -->
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="plan-header">
+                            <h3>Pro</h3>
+                            <div class="price">
+                                <span class="amount">$9.99</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Unlimited tasks
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Advanced calendar
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Unlimited notes
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Priority support
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Basic analytics
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">❌</span>
+                                Custom themes
+                            </div>
+                        </div>
+                        <button class="btn btn-primary plan-btn" onclick="selectPlan('pro')">Upgrade to Pro</button>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3>Premium</h3>
+                            <div class="price">
+                                <span class="amount">$19.99</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Everything in Pro
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Advanced analytics
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Custom themes
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                Team collaboration
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                API access
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✅</span>
+                                White-label options
+                            </div>
+                        </div>
+                        <button class="btn btn-primary plan-btn" onclick="selectPlan('premium')">Upgrade to Premium</button>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h4>Can I change my plan anytime?</h4>
+                            <p>Yes, you can upgrade or downgrade your plan at any time. Changes will be reflected in your next billing cycle.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Is there a free trial?</h4>
+                            <p>Yes! You can try Pro features free for 14 days. No credit card required.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>What payment methods do you accept?</h4>
+                            <p>We accept all major credit cards, PayPal, and bank transfers for annual subscriptions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscriptionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSubscriptionModal()">&times;</span>
+            <h2 id="modalTitle">Upgrade to Pro</h2>
+            <div class="modal-body">
+                <p>This is a mock upgrade process. In the full version, you'll be redirected to a secure payment processor.</p>
+                <div class="mock-payment">
+                    <h4>Payment Information (Mock)</h4>
+                    <input type="text" placeholder="Card Number" class="form-input" disabled>
+                    <input type="text" placeholder="Expiry Date" class="form-input" disabled>
+                    <input type="text" placeholder="CVV" class="form-input" disabled>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="processMockUpgrade()">Complete Upgrade (Mock)</button>
+                    <button class="btn btn-outline" onclick="closeSubscriptionModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/subscription.js"></script>
+</body>
+</html>

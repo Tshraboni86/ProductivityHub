@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes - ProductivityHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/notes.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ProductivityHub</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <span class="nav-icon">✅</span>
+                    Tasks
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="notes.html" class="nav-item active">
+                    <span class="nav-icon">📝</span>
+                    Notes
+                </a>
+                <a href="subscription.html" class="nav-item">
+                    <span class="nav-icon">⭐</span>
+                    Subscription
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                                <button class="btn btn-outline btn-small" onclick="goToDashboard()">← Dashboard</button>
+                <button class="btn btn-danger btn-small" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Notes & Journal</h1>
+                <p>Capture your thoughts and ideas</p>
+            </header>
+
+            <div class="notes-layout">
+                <!-- Notes Sidebar -->
+                <div class="notes-sidebar">
+                    <div class="notes-actions">
+                        <button class="btn btn-primary" onclick="createNewNote()">+ New Note</button>
+                    </div>
+                    <div class="notes-list" id="notesList">
+                        <!-- Notes list will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Notes Editor -->
+                <div class="notes-editor">
+                    <div class="editor-header">
+                        <input type="text" id="noteTitle" placeholder="Untitled Note" class="note-title-input">
+                        <div class="editor-actions">
+                            <button class="btn btn-outline btn-small" onclick="deleteCurrentNote()" id="deleteBtn" style="display: none;">Delete</button>
+                            <button class="btn btn-primary btn-small" onclick="saveCurrentNote()">Save</button>
+                        </div>
+                    </div>
+                    <div class="editor-content">
+                        <textarea id="noteContent" placeholder="Start writing your note here..."></textarea>
+                    </div>
+                    <div class="editor-footer">
+                        <span class="save-status" id="saveStatus">All changes saved</span>
+                        <span class="word-count" id="wordCount">0 words</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/notes.js"></script>
+</body>
+</html>
